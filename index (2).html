@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172a">
+
+  <title>TechNova | Customer Support</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <main class="app">
+
+    <section class="chat-window">
+
+      <!-- Header -->
+      <header class="chat-header">
+
+        <div class="brand">
+          <div class="brand-logo">T</div>
+
+          <div class="brand-info">
+            <h1>TechNova</h1>
+            <p>Customer Experience</p>
+          </div>
+        </div>
+
+        <div class="header-status">
+          <span class="online-dot"></span>
+          <span>Online</span>
+        </div>
+
+      </header>
+
+      <!-- Chat content -->
+      <div class="chat-content" id="chatMessages">
+
+        <div class="date-divider">
+          <span>Today</span>
+        </div>
+
+        <div class="message-row bot-row">
+
+          <div class="bot-avatar">T</div>
+
+          <div class="message-group">
+            <span class="sender-name">TechNova Assistant</span>
+
+            <div class="message bot-message">
+              <p>Hey there! Welcome to TechNova.</p>
+              <p>How can we help you today?</p>
+            </div>
+
+            <span class="message-time">Just now</span>
+          </div>
+
+        </div>
+
+        <!-- Quick questions -->
+        <div class="quick-section" id="quickQuestions">
+
+          <p class="quick-title">SUGGESTED QUESTIONS</p>
+
+          <div class="quick-buttons">
+            <button class="quick-btn" data-message="What services do you offer?">
+              Our services <span>↗</span>
+            </button>
+
+            <button class="quick-btn" data-message="How much do your services cost?">
+              Pricing <span>↗</span>
+            </button>
+
+            <button class="quick-btn" data-message="How can I contact support?">
+              Contact support <span>↗</span>
+            </button>
+
+            <button class="quick-btn" data-message="I have a question about your services.">
+              General enquiry <span>↗</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Input area -->
+      <footer class="chat-footer">
+
+        <form id="chatForm" class="input-area">
+
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Write your message..."
+            autocomplete="off"
+            required
+          >
+
+          <button type="submit" class="send-btn" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+        </form>
+
+        <div class="footer-note">
+          <span class="lock-icon">●</span>
+          Powered by TechNova Support
+        </div>
+
+      </footer>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
