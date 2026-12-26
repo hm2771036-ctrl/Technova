@@ -4,7 +4,7 @@ const chatMessages = document.getElementById("chatMessages");
 const quickQuestions = document.getElementById("quickQuestions");
 
 // n8n test webhook
-const WEBHOOK_URL = "https://technovabot.app.n8n.cloud/webhook-test/technova-chat";
+const WEBHOOK_URL = "https://technovabot.app.n8n.cloud/webhook/technova-chat;
 
 // Business identifier
 const BUSINESS_NAME = "TechNova";
