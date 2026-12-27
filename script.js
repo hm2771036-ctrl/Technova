@@ -15,7 +15,22 @@ let isSending = false;
 // Load or create a conversation session
 let sessionId = localStorage.getItem("technovaSessionId") || "";
 
-function addMessage(message, sender) {
+// Messages kept for this browser tab, so a refresh does not wipe them
+let history = [];
+try {
+  history = JSON.parse(sessionStorage.getItem("technovaChat")) || [];
+} catch (error) {
+  history = [];
+}
+
+function addMessage(message, sender, save = true) {
+if (save) {
+  history.push({ message, sender });
+  try {
+    sessionStorage.setItem("technovaChat", JSON.stringify(history.slice(-50)));
+  } catch (error) {}
+}
+
 const row = document.createElement("div");
 row.className = `message-row ${sender}-row`;
 
@@ -39,6 +54,7 @@ group.appendChild(name);
 const bubble = document.createElement("div");
 bubble.className = `message ${sender}-message`;
 bubble.textContent = message;
+bubble.style.whiteSpace = "pre-wrap";
 
 group.appendChild(bubble);
 
@@ -232,3 +248,5 @@ const message = button.dataset.message;
 sendMessage(message);
 });
 
+// Show the saved conversation again after a refresh
+history.forEach((item) => addMessage(item.message, item.sender, false));
