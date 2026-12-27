@@ -8,7 +8,7 @@
 :root {
   --primary: #5865f2;
   --primary-dark: #404bd1;
-  --background: #CFE1B9; /* CHANGE PAGE AND CHAT BACKGROUND HERE */
+  --background: #D3D3D3; /* CHANGE PAGE AND CHAT BACKGROUND HERE */
   --text: #171d32;
   --muted: #8991a5;
   --border: #edf0f6;
@@ -69,7 +69,6 @@ body {
 .brand-info h1 {
   font-size: 17px;
   font-weight: 700;
-  
 }
 
 .brand-info p {
@@ -108,7 +107,6 @@ body {
   margin-bottom: 24px;
 }
 
-
 .date-divider span {
   font-size: 14px;
   color: var(--muted);
@@ -144,7 +142,7 @@ body {
 .sender-name {
   display: block;
   font-size: 14px;
-  color: black;
+  color: var(--muted);
   margin-bottom: 7px;
   font-weight: 600;
 }
@@ -153,13 +151,12 @@ body {
   padding: 13px 15px;
   border-radius: 5px 16px 16px 16px;
   font-size: 16px;
-
+  line-height: 1.7;
 }
 
 .bot-message {
   background: #f3f5fb;
   color: #30394f;
-  padding:10px;
 }
 
 .message-time {
@@ -198,7 +195,7 @@ body {
 .quick-title {
   font-size: 12px;
   letter-spacing: 1.2px;
-  color: black;
+  color: #a0a7b7;
   font-weight: 700;
   margin-bottom: 11px;
 }
@@ -238,6 +235,7 @@ body {
   border-top: 1px solid var(--border);
   background: #ffffff;
 }
+
 .input-area {
   display: flex;
   align-items: center;
@@ -297,16 +295,6 @@ body {
   color: #a0a7b7;
   font-size: 13px;
   margin-top: 13px;
-  
-  background: black;
-  border: 1px solid #e5e8f2;
-  color: white;
-  border-radius: 9px;
-  padding: 10px 12px;
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  transition: 0.2s ease;
 }
 
 .lock-icon {
@@ -457,3 +445,32 @@ body {
   cursor: pointer;
 }
 .human-form button:disabled { opacity: 0.6; }
+
+/* FIX: fill the phone screen with no gaps */
+@media (max-width: 600px) {
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .chat-window {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+  .chat-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* FIX: welcome bubble no longer shows extra blank lines */
+.message {
+  white-space: normal;
+}
