@@ -142,7 +142,7 @@ body {
 .sender-name {
   display: block;
   font-size: 14px;
-  color: var(--muted);
+  color: black;
   margin-bottom: 7px;
   font-weight: 600;
 }
@@ -195,7 +195,7 @@ body {
 .quick-title {
   font-size: 12px;
   letter-spacing: 1.2px;
-  color: #a0a7b7;
+  color: black;
   font-weight: 700;
   margin-bottom: 11px;
 }
